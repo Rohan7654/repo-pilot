@@ -1,0 +1,552 @@
+/* src/content/inject.css */
+/* Repo Pilot — injected UI styles */
+/* Uses CSS custom properties to auto-adapt to GitHub light/dark themes */
+
+:root {
+  --grm-text-primary: #24292f;
+  --grm-text-secondary: #57606a;
+  --grm-text-muted: #6e7681;
+  --grm-bg-primary: #fff;
+  --grm-bg-secondary: #f6f8fa;
+  --grm-bg-overlay: rgba(0,0,0,0.5);
+  --grm-border: #d0d7de;
+  --grm-border-muted: #eaeef2;
+  --grm-accent: #0969da;
+  --grm-accent-hover: #0550ae;
+  --grm-danger: #cf222e;
+  --grm-danger-hover: #a40e26;
+  --grm-warning: #bf8700;
+  --grm-warning-hover: #9a6700;
+  --grm-success: #1a7f37;
+  --grm-confirm-disabled: #f0c0c2;
+  --grm-safe-disabled: #b0c8f0;
+  --grm-pill-hover-bg: #eaeef2;
+  --grm-pill-hover-border: #aab4be;
+  --grm-scope-ok-bg: #dcffe4;
+  --grm-scope-ok-border: #4ac26b;
+  --grm-scope-ok-color: #1a7f37;
+  --grm-scope-warn-bg: #fff8c5;
+  --grm-scope-warn-border: #d4a72c;
+  --grm-scope-warn-color: #9a6700;
+  --grm-track-bg: #eaeef2;
+  --grm-input-focus-shadow: rgba(9,105,218,0.15);
+}
+
+/* GitHub dark mode detection — GitHub uses data-color-mode and data-dark-theme attributes */
+[data-color-mode="dark"],
+[data-dark-theme="dark"],
+[data-color-mode="dark"] *,
+html[data-color-mode="auto"][data-dark-theme="dark"] {
+  --grm-text-primary: #e6edf3;
+  --grm-text-secondary: #8b949e;
+  --grm-text-muted: #6e7681;
+  --grm-bg-primary: #161b22;
+  --grm-bg-secondary: #21262d;
+  --grm-bg-overlay: rgba(0,0,0,0.7);
+  --grm-border: #30363d;
+  --grm-border-muted: #21262d;
+  --grm-accent: #388bfd;
+  --grm-accent-hover: #58a6ff;
+  --grm-danger: #f85149;
+  --grm-danger-hover: #da3633;
+  --grm-warning: #d29922;
+  --grm-warning-hover: #e3b341;
+  --grm-success: #3fb950;
+  --grm-confirm-disabled: rgba(248,81,73,0.2);
+  --grm-safe-disabled: rgba(56,139,253,0.2);
+  --grm-pill-hover-bg: #30363d;
+  --grm-pill-hover-border: #484f58;
+  --grm-scope-ok-bg: rgba(63,185,80,0.1);
+  --grm-scope-ok-border: rgba(63,185,80,0.4);
+  --grm-scope-ok-color: #3fb950;
+  --grm-scope-warn-bg: rgba(210,153,34,0.1);
+  --grm-scope-warn-border: rgba(210,153,34,0.4);
+  --grm-scope-warn-color: #d29922;
+  --grm-track-bg: #21262d;
+  --grm-input-focus-shadow: rgba(56,139,253,0.15);
+}
+
+/* Also detect via prefers-color-scheme when GitHub is set to auto */
+@media (prefers-color-scheme: dark) {
+  [data-color-mode="auto"] {
+    --grm-text-primary: #e6edf3;
+    --grm-text-secondary: #8b949e;
+    --grm-text-muted: #6e7681;
+    --grm-bg-primary: #161b22;
+    --grm-bg-secondary: #21262d;
+    --grm-bg-overlay: rgba(0,0,0,0.7);
+    --grm-border: #30363d;
+    --grm-border-muted: #21262d;
+    --grm-accent: #388bfd;
+    --grm-accent-hover: #58a6ff;
+    --grm-danger: #f85149;
+    --grm-danger-hover: #da3633;
+    --grm-warning: #d29922;
+    --grm-warning-hover: #e3b341;
+    --grm-success: #3fb950;
+    --grm-confirm-disabled: rgba(248,81,73,0.2);
+    --grm-safe-disabled: rgba(56,139,253,0.2);
+    --grm-pill-hover-bg: #30363d;
+    --grm-pill-hover-border: #484f58;
+    --grm-scope-ok-bg: rgba(63,185,80,0.1);
+    --grm-scope-ok-border: rgba(63,185,80,0.4);
+    --grm-scope-ok-color: #3fb950;
+    --grm-scope-warn-bg: rgba(210,153,34,0.1);
+    --grm-scope-warn-border: rgba(210,153,34,0.4);
+    --grm-scope-warn-color: #d29922;
+    --grm-track-bg: #21262d;
+    --grm-input-focus-shadow: rgba(56,139,253,0.15);
+  }
+}
+
+/* ── Checkboxes ── */
+.grm-checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.grm-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--grm-accent);
+  flex-shrink: 0;
+}
+
+.grm-select-all-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+}
+
+/* ── Toolbar ── */
+#grm-toolbar {
+  display: none;
+  position: sticky;
+  top: 60px;
+  z-index: 9000;
+  background: var(--grm-accent);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin: 8px 0 12px;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+#grm-toolbar.grm-visible {
+  display: flex;
+}
+
+#grm-count {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+#grm-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.grm-btn {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.35);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+  line-height: 1.4;
+}
+
+.grm-btn-default {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+.grm-btn-default:hover {
+  background: rgba(255,255,255,0.28);
+  border-color: rgba(255,255,255,0.6);
+}
+
+.grm-btn-danger {
+  background: var(--grm-danger);
+  color: #fff;
+  border-color: rgba(255,255,255,0.2);
+}
+.grm-btn-danger:hover {
+  background: var(--grm-danger-hover);
+}
+
+.grm-btn-warning {
+  background: var(--grm-warning);
+  color: #fff;
+  border-color: rgba(255,255,255,0.2);
+}
+.grm-btn-warning:hover {
+  background: var(--grm-warning-hover);
+}
+
+#grm-deselect {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+}
+#grm-deselect:hover {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+/* ── Toasts ── */
+#grm-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  max-width: 380px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+#grm-toast.grm-toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#grm-toast.grm-toast-info {
+  background: #24292f;
+  color: #fff;
+}
+#grm-toast.grm-toast-success {
+  background: #1f883d;
+  color: #fff;
+}
+#grm-toast.grm-toast-error {
+  background: #cf222e;
+  color: #fff;
+}
+#grm-toast.grm-toast-warning {
+  background: #bf8700;
+  color: #fff;
+}
+
+/* ── Modal overlay ── */
+#grm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--grm-bg-overlay);
+  z-index: 99000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#grm-modal {
+  background: var(--grm-bg-primary);
+  border: 1px solid var(--grm-border);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  color: var(--grm-text-primary);
+}
+
+#grm-modal h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--grm-text-primary);
+}
+
+#grm-modal p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--grm-text-secondary);
+  line-height: 1.5;
+}
+
+#grm-modal .grm-repo-list {
+  background: var(--grm-bg-secondary);
+  border: 1px solid var(--grm-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+  max-height: 140px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+  line-height: 1.8;
+  color: var(--grm-text-primary);
+}
+
+#grm-modal input[type="text"] {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--grm-border);
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+  color: var(--grm-text-primary);
+  background: var(--grm-bg-secondary);
+  outline: none;
+}
+#grm-modal input[type="text"]::placeholder {
+  color: var(--grm-text-muted);
+}
+#grm-modal input[type="text"]:focus {
+  border-color: var(--grm-accent);
+  box-shadow: 0 0 0 3px var(--grm-input-focus-shadow);
+}
+
+#grm-modal .grm-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.grm-modal-cancel {
+  padding: 8px 16px;
+  border: 1px solid var(--grm-border);
+  border-radius: 6px;
+  background: var(--grm-bg-secondary);
+  color: var(--grm-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.grm-modal-cancel:hover { background: var(--grm-pill-hover-bg); }
+
+.grm-modal-confirm {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--grm-danger);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.grm-modal-confirm:disabled {
+  background: var(--grm-confirm-disabled);
+  color: var(--grm-text-muted);
+  cursor: not-allowed;
+}
+.grm-modal-confirm:not(:disabled):hover { background: var(--grm-danger-hover); }
+
+.grm-modal-confirm-safe {
+  background: var(--grm-accent);
+}
+.grm-modal-confirm-safe:not(:disabled):hover { background: var(--grm-accent-hover); }
+.grm-modal-confirm-safe:disabled {
+  background: var(--grm-safe-disabled);
+  color: var(--grm-text-muted);
+  cursor: not-allowed;
+}
+
+/* ── Filter bar ── */
+#grm-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 0 4px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--grm-text-secondary);
+}
+
+#grm-filter-bar .grm-filter-label {
+  font-weight: 600;
+  color: var(--grm-text-primary);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#grm-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--grm-accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.grm-filter-pill {
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--grm-border);
+  background: var(--grm-bg-secondary);
+  color: var(--grm-text-primary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.1s, border-color 0.1s;
+  line-height: 1.4;
+}
+.grm-filter-pill:hover {
+  background: var(--grm-pill-hover-bg);
+  border-color: var(--grm-pill-hover-border);
+}
+.grm-filter-pill.grm-active {
+  background: var(--grm-accent);
+  border-color: var(--grm-accent);
+  color: #fff;
+}
+
+.grm-filter-select {
+  padding: 4px 8px;
+  border: 1px solid var(--grm-border);
+  border-radius: 6px;
+  background: var(--grm-bg-secondary);
+  color: var(--grm-text-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.grm-filter-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--grm-border);
+  flex-shrink: 0;
+}
+
+/* ── Topics panel ── */
+#grm-topics-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100vh;
+  background: var(--grm-bg-primary);
+  border-left: 1px solid var(--grm-border);
+  z-index: 99000;
+  box-shadow: -4px 0 16px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+  color: var(--grm-text-primary);
+}
+
+#grm-topics-panel h3 {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--grm-text-primary);
+}
+
+.grm-topics-mode {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.grm-topics-mode button {
+  padding: 5px 12px;
+  border: 1px solid var(--grm-border);
+  border-radius: 6px;
+  background: var(--grm-bg-secondary);
+  color: var(--grm-text-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.grm-topics-mode button.grm-active {
+  background: var(--grm-accent);
+  border-color: var(--grm-accent);
+  color: #fff;
+}
+
+#grm-topics-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--grm-border);
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 6px;
+  box-sizing: border-box;
+  color: var(--grm-text-primary);
+  background: var(--grm-bg-secondary);
+}
+#grm-topics-input::placeholder {
+  color: var(--grm-text-muted);
+}
+#grm-topics-input:focus {
+  outline: none;
+  border-color: var(--grm-accent);
+  box-shadow: 0 0 0 3px var(--grm-input-focus-shadow);
+}
+
+.grm-topics-hint {
+  font-size: 11px;
+  color: var(--grm-text-secondary);
+  margin-bottom: 14px;
+}
+
+#grm-topics-apply {
+  padding: 8px 16px;
+  background: var(--grm-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+#grm-topics-apply:hover { background: var(--grm-accent-hover); }
+
+#grm-topics-close {
+  padding: 8px 16px;
+  background: var(--grm-bg-secondary);
+  color: var(--grm-text-primary);
+  border: 1px solid var(--grm-border);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+#grm-topics-close:hover {
+  background: var(--grm-pill-hover-bg);
+}
+
+/* ── Select All wrap (injected via JS inline styles — override them) ── */
+#grm-select-all-wrap {
+  color: var(--grm-text-secondary) !important;
+}
+
+#grm-select-all-wrap label {
+  color: var(--grm-text-secondary);
+}

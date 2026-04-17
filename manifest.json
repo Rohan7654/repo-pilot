@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Repo Pilot - Bulk GitHub Repository Manager",
+  "short_name": "Repo Pilot",
+  "version": "1.0.0",
+  "description": "The ultimate GitHub repository manager. Bulk archive, delete, clone, add topics, and organize your repos directly from the GitHub UI.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["src/content/inject.js"],
+      "css": ["src/content/inject.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

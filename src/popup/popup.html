@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repo Pilot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="popup-header">
+    <h1>
+      <span class="logo">G</span>
+      Repo Pilot
+    </h1>
+    <div class="status-line">
+      <span class="status-dot gray" id="status-dot"></span>
+      <span id="status-user">Not connected</span>
+    </div>
+  </div>
+
+  <div class="popup-body">
+
+    <!-- PAT Section -->
+    <div class="section">
+      <div class="section-label">GitHub Token (PAT)</div>
+      <div class="pat-row">
+        <div class="pat-input-wrap">
+          <input
+            type="password"
+            id="pat-input"
+            class="pat-input"
+            placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button class="pat-toggle" id="pat-toggle" type="button" title="Show/hide token">👁</button>
+        </div>
+        <button class="btn btn-primary" id="save-btn">Save</button>
+        <button class="btn btn-danger" id="clear-btn" style="display:none">Clear</button>
+      </div>
+      <div id="status-msg"></div>
+    </div>
+
+    <!-- Scope warnings -->
+    <div class="section" id="scope-section" style="display:none">
+      <div class="section-label">Token permissions</div>
+      <div class="scope-warnings" id="scope-warnings"></div>
+    </div>
+
+    <!-- Rate limit -->
+    <div class="section" id="rate-section" style="display:none">
+      <div class="section-label">API rate limit</div>
+      <div class="rate-bar-wrap">
+        <div class="rate-bar-label">
+          <span id="rate-remaining">—</span>
+          <span id="rate-limit">/ 5000 requests</span>
+          <span id="rate-reset" class="rate-reset"></span>
+        </div>
+        <div class="rate-bar-track">
+          <div class="rate-bar-fill" id="rate-bar" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Preferences -->
+    <div class="section">
+      <div class="section-label">Preferences</div>
+
+      <div class="pref-row">
+        <div class="pref-label">
+          Clone style
+          <small>Format for "Copy clone commands"</small>
+        </div>
+        <div class="clone-toggle">
+          <button id="clone-https" class="active">HTTPS</button>
+          <button id="clone-ssh">SSH</button>
+        </div>
+      </div>
+
+      <div class="pref-row">
+        <div class="pref-label">
+          Stale threshold
+          <small>Days without push to mark stale</small>
+        </div>
+        <input type="number" id="stale-days" class="stale-input" value="365" min="1" max="3650">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="popup-footer">
+    <a class="footer-link" href="https://github.com/settings/tokens/new?scopes=repo,delete_repo" target="_blank">
+      Generate PAT on GitHub ↗
+    </a>
+    <span class="version">v1.0.0</span>
+  </div>
+
+  <script src="../utils/crypto.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
